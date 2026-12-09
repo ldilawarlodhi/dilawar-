@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National Cab - Taxi Company HTML5 Template</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d0202e;--yellow:#f7c600;--dark:#111;--darker:#16181d;--txt:#444}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Roboto',sans-serif;color:var(--txt);background:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}ul{list-style:none}img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,h4{font-family:'Oswald',sans-serif;text-transform:uppercase;color:var(--dark);letter-spacing:.5px}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;padding:13px 34px;font-family:'Oswald';text-transform:uppercase;font-size:14px;letter-spacing:1px;border:none;cursor:pointer;transition:.3s;border-radius:2px}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#a51824}
+.btn-white{background:#fff;color:#222}.btn-white:hover{background:var(--yellow)}
+.btn-outline{border:1px solid #fff;background:transparent;color:#fff}.btn-outline:hover{background:#fff;color:#222}
+/* PRELOADER */
+#preloader{position:fixed;inset:0;background:#fff;z-index:99999;display:flex;align-items:center;justify-content:center;transition:.5s}
+#preloader.hide{opacity:0;pointer-events:none}
+.spinner{width:44px;height:44px;border:4px solid #eee;border-top-color:var(--yellow);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* TOPBAR */
+.topbar{background:#f4f4f4;border-bottom:1px solid #e7e7e7;font-size:13px}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;height:44px}
+.social a{display:inline-flex;width:26px;height:26px;border:1px solid #bbb;border-radius:50%;align-items:center;justify-content:center;margin-right:8px;color:#888;font-size:12px;transition:.3s}
+.social a:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.toplinks a{margin:0 12px;color:#666;cursor:pointer}.toplinks a:hover{color:var(--red)}
+.toplinks span{color:#bbb}
+/* LOGO BAR */
+.logobar{background:#fff;padding:20px 0}
+.logobar .container{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:14px;cursor:pointer}
+.logo svg{width:60px;height:60px;flex:none}
+.logo b{font-family:'Oswald';font-size:28px;color:var(--dark);display:block;line-height:1;letter-spacing:1px}
+.logo small{font-size:12px;color:#999}
+.hinfo{display:flex;align-items:center;gap:12px}
+.hinfo>svg{width:38px;height:38px;flex:none}
+.hinfo p{font-size:15px;color:#444;line-height:1.4}
+.hinfo .phone{font-family:'Oswald';font-size:24px;color:var(--red);letter-spacing:1px}
+.hinfo .lbl{font-size:13px;color:#666;letter-spacing:1px;text-transform:uppercase}
+/* NAV */
+nav{background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee;position:sticky;top:0;z-index:1000;transition:box-shadow .3s}
+nav.stuck{box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.navwrap{display:flex;align-items:stretch}
+.menu{display:flex;flex:1}
+.menu>li{position:relative}
+.menu>li>a{display:flex;align-items:center;height:64px;padding:0 26px;font-family:'Oswald';font-size:14px;letter-spacing:1px;color:var(--dark);border-bottom:3px solid transparent;transition:.3s;cursor:pointer}
+.menu>li>a:hover,.menu>li.active>a{color:var(--red);border-bottom-color:var(--red)}
+.menu .sub{position:absolute;top:100%;left:0;background:#fff;min-width:190px;padding:8px 0;box-shadow:0 12px 26px rgba(0,0,0,.15);opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s;z-index:50;border-top:3px solid var(--red)}
+.menu li:hover .sub{opacity:1;visibility:visible;transform:translateY(0)}
+.menu .sub a{display:block;padding:12px 22px;font-family:'Oswald';font-size:13px;color:#444;cursor:pointer;transition:.3s}
+.menu .sub a:hover{color:var(--red);background:#faf5f5}
+.bookride{background:var(--red);color:#fff;display:flex;align-items:center;padding:0 40px;font-family:'Oswald';font-size:15px;letter-spacing:1px;cursor:pointer;transition:.3s}
+.bookride:hover{background:#a51824}
+/* PAGES */
+.page{display:none}.page.active{display:block;animation:fadein .5s}
+@keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* HERO */
+.hero{position:relative;height:600px;background:#1a1d24;overflow:hidden;color:#fff}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s;display:flex;align-items:center;justify-content:center;text-align:center}
+.slide.on{opacity:1}
+.slide .bg{position:absolute;inset:0}
+.slide .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,14,18,.55),rgba(12,14,18,.82))}
+.slide .inner{position:relative;z-index:2;max-width:920px;padding:0 20px}
+.slide h1{color:#fff;font-size:54px;line-height:1.1;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.slide p{font-size:16px;line-height:1.8;color:#e8e8e8;margin:22px auto 32px;max-width:820px}
+.hbtns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.arrows button{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;font-size:22px;cursor:pointer;border-radius:50%;transition:.3s}
+.arrows button:hover{background:var(--red);border-color:var(--red)}
+.arrows .prev{left:18px}.arrows .next{right:18px}
+.dots-nav{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5}
+.dots-nav button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer;padding:0;transition:.3s}
+.dots-nav button.on{background:var(--red);border-color:var(--red)}
+/* BOOKING */
+.booking{background:linear-gradient(rgba(18,20,26,.93),rgba(18,20,26,.93)),url('https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/6cf8e47a4-4530-490e-ba33-7dcef71b32a98453.png') center/cover;padding:70px 0;color:#fff}
+.booking h2{color:#fff;text-align:center;font-size:30px}
+.dots{display:flex;justify-content:center;gap:5px;margin:10px 0 45px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--yellow)}
+.dots i:nth-child(odd){background:var(--red)}
+.bform{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.bform label{display:block;font-size:14px;margin-bottom:8px;color:#ccc}
+.bform input,.bform select{width:100%;padding:13px 14px;border:none;background:#fff;color:#333;font-family:'Roboto';font-size:14px}
+/* SECTIONS */
+.pad{padding:80px 0}.pad2{padding:80px 0;background:#fafafa}
+.sec-title{text-align:center;font-size:30px;margin-bottom:6px}
+.sec-sub{text-align:center;color:#999;font-family:'Oswald';letter-spacing:3px;font-size:14px;margin-bottom:6px}
+/* REASONS */
+.rcards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.rcard{background:#fff;box-shadow:0 6px 22px rgba(0,0,0,.08);overflow:hidden;transition:.4s}
+.rcard:hover{transform:translateY(-8px);box-shadow:0 18px 36px rgba(0,0,0,.15)}
+.rcard .rimg{height:230px}
+.rcard .rbody{padding:26px 24px 30px}
+.rcard h3{font-size:19px;margin-bottom:14px}
+.rcard p{font-size:14px;line-height:1.7}
+.rmore{display:inline-block;margin-top:16px;color:var(--red);font-family:'Oswald';font-size:13px;letter-spacing:1px}
+/* DRIVERS */
+.dtrack{display:flex;gap:24px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:8px}
+.dtrack::-webkit-scrollbar{display:none}
+.dcard{flex:0 0 240px;position:relative;background:#f2f2f2;overflow:hidden;transition:.3s}
+.dcard .dimg{height:260px}
+.dinfo{padding:18px 20px}
+.dinfo h4{font-size:16px}
+.dinfo .role{font-size:13px;color:#999;margin-top:2px}
+.dinfo .skill{font-size:12px;color:#999;margin-top:8px}
+.stars{color:var(--yellow);font-size:14px;letter-spacing:2px}
+.doverlay{position:absolute;inset:0;background:linear-gradient(rgba(208,32,46,.93),rgba(150,18,28,.96));opacity:0;transition:.35s;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;color:#fff}
+.dcard:hover .doverlay{opacity:1}
+.doverlay h4{color:#fff;font-size:18px}
+.doverlay .role{color:#f3c1c4;font-size:13px;margin:4px 0 12px}
+.dsocial a{display:inline-flex;width:34px;height:34px;border:1px solid rgba(255,255,255,.5);border-radius:50%;align-items:center;justify-content:center;color:#fff;font-size:12px;margin-right:8px;transition:.3s;font-family:'Oswald'}
+.dsocial a:hover{background:#fff;color:var(--red)}
+.dcard.hire .dimg{background:#e9e9e9;display:flex;align-items:center;justify-content:center}
+.dcard.hire .dimg svg{width:110px;height:110px;object-fit:contain}
+/* TESTIMONIAL */
+.testi{padding:90px 0;text-align:center;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.94)),url('https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/0cf8e47a4-4530-490e-ba33-7dcef71b32a96439.png') center/cover}
+.testi blockquote{max-width:920px;margin:0 auto;font-size:20px;font-style:italic;line-height:1.9;color:#444;min-height:130px;transition:.5s}
+.testi .mark{color:var(--yellow);font-size:44px;font-family:Georgia}
+.testi .who{font-family:'Oswald';font-size:16px;color:var(--red);margin-top:14px}
+/* STATS + APP */
+.sa-grid{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:40px;align-items:center}
+.sbox{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sbox .box{background:var(--darker);color:#fff;text-align:center;padding:30px 10px}
+.sbox .box svg{width:52px;height:52px;margin:0 auto 12px;object-fit:contain}
+.sbox .num{font-family:'Oswald';font-size:34px;color:#fff}
+.sbox .lbl{font-size:13px;color:#bbb;margin-top:4px}
+.appmid h2{font-size:34px;line-height:1.2;color:#777}
+.appmid h2 b{display:block;color:var(--dark);font-size:38px}
+.appmid p{font-size:14px;line-height:1.8;margin:18px 0}
+.badges{display:flex;gap:12px;flex-wrap:wrap}
+.badge{display:flex;align-items:center;gap:8px;background:#333;color:#fff;padding:8px 16px;border-radius:4px;font-size:11px;cursor:pointer;transition:.3s}
+.badge:hover{background:var(--red)}
+.badge span{font-size:20px}
+.badge b{font-size:15px;display:block}
+.screens{position:relative;height:380px}
+.scr{position:absolute;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.18);border:1px solid #eee;overflow:hidden;border-radius:4px}
+.scr:nth-child(1){width:150px;height:300px;left:0;top:60px;transform:rotate(-4deg)}
+.scr:nth-child(2){width:170px;height:330px;left:110px;top:20px}
+.scr:nth-child(3){width:190px;height:360px;left:250px;top:0;transform:rotate(3deg)}
+.scr .mini{height:24px;background:var(--yellow)}
+.scr .m2{height:88px}
+.scr .m3{height:10px;margin:10px 8px;background:#eee;border-radius:2px}
+.scr .m4{height:6px;margin:10px 8px;background:var(--red);border-radius:2px;width:60%}
+/* BLOG */
+.bcards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.bcard{border:1px solid #eee;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.05);overflow:hidden;transition:.3s}
+.bcard:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(0,0,0,.12)}
+.bcard .bimg{height:210px}
+.meta{background:#22262e;color:#fff;padding:13px 18px;font-size:13px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.meta .r{color:#bbb}
+.bbody{padding:22px 18px}
+.bbody h4{font-size:16px;line-height:1.4;margin-bottom:12px}
+.bbody p{font-size:13.5px;line-height:1.7;margin-bottom:14px}
+.rm{color:var(--red);font-family:'Oswald';font-size:13px;letter-spacing:1px;cursor:pointer}
+/* BANNER */
+.banner{position:relative;height:260px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden}
+.banner .bg{position:absolute;inset:0}
+.banner .bg::after{content:"";position:absolute;inset:0;background:rgba(15,17,22,.72)}
+.banner .inner{position:relative;z-index:2}
+.banner h1{color:#fff;font-size:38px}
+.banner .line{width:60px;height:3px;background:#fff;margin:16px auto}
+.crumb{font-size:14px;color:#ccc}
+.crumb b{color:#fff}
+.crumb a{color:var(--yellow);cursor:pointer}
+/* GRIDS */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.icard{background:#fff;border:1px solid #eee;padding:34px 28px;box-shadow:0 5px 18px rgba(0,0,0,.05);transition:.3s}
+.icard:hover{transform:translateY(-8px);box-shadow:0 16px 30px rgba(0,0,0,.12)}
+.icard svg{width:56px;height:56px;margin-bottom:18px;object-fit:contain}
+.icard h3{font-size:18px;margin-bottom:12px}
+.icard p{font-size:14px;line-height:1.7}
+/* HOME2 */
+.hero2{display:grid;grid-template-columns:400px 1fr;min-height:540px}
+.bookpanel{background:#fff;padding:40px 34px;box-shadow:6px 0 26px rgba(0,S0,0,.15);z-index:2}
+.bookpanel h3{color:var(--red);font-size:22px;text-align:center;padding-bottom:14px;border-bottom:1px solid #eee;margin-bottom:22px}
+.bookpanel label{font-size:13px;color:#666;display:block;margin:14px 0 6px}
+.bookpanel input,.bookpanel select{width:100%;padding:11px;border:1px solid #ddd;font-size:14px}
+.brow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hero2 .right{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;padding:60px;color:#fff}
+.hero2 .right .bg{position:absolute;inset:0}
+.hero2 .right .bg::after{content:"";position:absolute;inset:0;background:rgba(15,17,22,.55)}
+.hero2 .right>*{position:relative;z-index:2}
+.hero2 .right h1{color:#fff;font-size:52px;line-height:1.15}
+.hero2 .right p{font-size:20px;margin:20px 0 34px;color:#eee}
+/* FLEET */
+.tabs{display:flex;justify-content:center;gap:22px;margin-bottom:44px;flex-wrap:wrap}
+.tab{padding:15px 44px;border-radius:40px;border:2px solid var(--red);background:#fff;color:var(--red);font-family:'Oswald';font-size:14px;letter-spacing:1px;cursor:pointer;transition:.3s}
+.tab.on{background:var(--red);color:#fff}
+.fleet{display:grid;grid-template-columns:1.1fr .7fr 1fr;gap:26px;align-items:start}
+.fmain{border:1px solid #eee;height:340px;background:#f2f2f2;overflow:hidden}
+.fthumbs{display:flex;flex-direction:column;gap:12px}
+.ft{height:100px;border:2px solid transparent;cursor:pointer;overflow:hidden}
+.ft.on{border-color:var(--red)}
+.ftable{border:1px solid #eee}
+.thead{display:flex}
+.thead button{flex:1;padding:16px 8px;background:#fff;border:none;font-family:'Oswald';font-size:13px;letter-spacing:1px;color:#999;cursor:pointer;border-bottom:3px solid transparent}
+.thead button.on{color:var(--red);border-bottom-color:var(--red)}
+.frow{display:flex;justify-content:space-between;padding:15px 18px;border-bottom:1px solid #f0f0f0;font-size:14px}
+.frow b{color:#333;font-weight:500}.frow span{color:#888}.frow a{color:var(--red);cursor:pointer}
+/* BLOG PAGE */
+.bloggrid{display:grid;grid-template-columns:2.2fr 1fr;gap:40px}
+.post{border:1px solid #eee;margin-bottom:34px;background:#fff}
+.post .pimg{height:360px}
+.post .pmeta{background:#22262e;color:#fff;padding:15px 22px;font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.post .pbody{padding:26px 24px}
+.post h3{font-size:20px;margin-bottom:14px}
+.post p{font-size:14px;line-height:1.8;margin-bottom:16px}
+.widget{border:1px solid #eee;padding:22px;margin-bottom:26px;background:#fff}
+.widget h4{font-size:16px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px dotted var(--yellow)}
+.widget .cat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f2f2f2;font-size:14px}
+.widget .cat b{color:#999;font-weight:400}
+.rpost{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f2f2f2}
+.rpost .rp{width:64px;height:52px;flex:none;overflow:hidden}
+.rpost h5{font-size:13px;line-height:1.4}
+.rpost span{font-size:12px;color:var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags a{border:1px solid #ddd;padding:6px 12px;font-size:11px;color:#888;text-transform:uppercase;transition:.3s}
+.tags a:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.srch{display:flex;border:1px solid #ddd}
+.srch input{flex:1;padding:10px;border:none;outline:none}
+.srch button{background:var(--yellow);border:none;padding:0 16px;cursor:pointer}
+/* COMMENTS */
+.cmt{display:flex;gap:18px;padding:24px 0;border-bottom:1px solid #eee}
+.cmt .ava{width:76px;height:76px;border-radius:50%;flex:none;overflow:hidden}
+.cmt h5{font-size:15px}.cmt .date{color:var(--red);font-size:12px;margin:4px 0 10px}
+.cmt p{font-size:14px;line-height:1.7}
+.cmt .reply{border:1px solid var(--red);color:var(--red);padding:7px 20px;font-size:12px;font-family:'Oswald';background:#fff;cursor:pointer}
+.cmt .reply:hover{background:var(--red);color:#fff}
+.cform input,.cform textarea{width:100%;padding:13px;border:1px solid #ddd;margin-bottom:14px;font-family:'Roboto';font-size:14px}
+.cform textarea{height:130px;resize:vertical}
+.share a{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-size:12px;margin-right:8px;font-family:'Oswald'}
+/* FAQ */
+.faq-item{margin-bottom:26px}
+.faq-item h4{font-size:16px;margin-bottom:10px}
+.faq-item h4 span{color:var(--red)}
+.faq-item p{font-size:14px;line-height:1.8}
+.acc{border:1px solid #eee;background:#fff;margin-bottom:12px}
+.acc .q{display:flex;align-items:center;gap:16px;padding:20px 24px;cursor:pointer;font-family:'Oswald';font-size:15px;color:var(--dark)}
+.acc .q svg{width:30px;height:30px;flex:none;object-fit:contain}
+.acc .pm{margin-left:auto;width:34px;height:34px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;transition:.3s}
+.acc.open .pm{transform:rotate(45deg)}
+.acc .a{max-height:0;overflow:hidden;transition:max-height .4s;font-size:14px;line-height:1.8;color:#666}
+.acc .a div{padding:0 24px 22px 70px}
+/* 404 */
+.err{text-align:center;padding:70px 0 90px}
+.err h2{color:var(--red);font-size:34px;margin-bottom:40px}
+.err .art{max-width:560px;margin:0 auto 44px}
+.err .btns{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.err .btns .btn{border:1px solid #ccc;background:#fff;color:#555}
+.err .btns .btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+/* FOOTER */
+.checker{height:16px;background:repeating-conic-gradient(#111 0% 25%,#fff 0% 50%) 0 0/32px 32px}
+footer{background:var(--darker);color:#bbb;padding:70px 0 0;font-size:14px}
+footer h4{color:#fff;font-size:17px;margin-bottom:22px}
+.fgrid{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:50px}
+.fsub{display:flex;margin-top:10px}
+.fsub input{flex:1;padding:12px;border:none}
+.fsub button{padding:12px 22px;border:none;background:var(--yellow);font-family:'Oswald';cursor:pointer}
+.fsocial{margin-top:26px}
+.fsocial a{display:inline-flex;width:36px;height:36px;border:1px solid #555;border-radius:50%;align-items:center;justify-content:center;margin-right:8px;color:#bbb;font-size:13px;transition:.3s}
+.fsocial a:hover{background:var(--red);border-color:var(--red);color:#fff}
+.flist li{padding:9px 0;border-bottom:1px solid #2a2a2a}
+.flist li::before{content:"›";color:var(--yellow);margin-right:10px}
+.finfo{display:flex;gap:14px;margin-bottom:22px}
+.finfo svg{width:34px;height:34px;flex:none;opacity:.7;object-fit:contain}
+.fbot{border-top:1px solid #2a2a2a;margin-top:50px;padding:22px 0;display:flex;justify-content:space-between;font-size:13px;color:#888;flex-wrap:wrap;gap:10px}
+.fbot a{margin-right:14px;cursor:pointer}.fbot a:hover{color:var(--yellow)}
+/* TOAST */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--dark);color:#fff;padding:14px 30px;border-left:4px solid var(--yellow);font-size:14px;opacity:0;transition:.4s;z-index:9999}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+@media(max-width:980px){.bform,.rcards,.bcards,.grid3,.sa-grid,.fleet,.bloggrid,.hero2,.grid2,.fgrid{grid-template-columns:1fr}.slide h1,.hero2 .right h1{font-size:34px}.menu>li>a{padding:0 12px}}
+@media(max-width:640px){.navwrap{flex-direction:column}.bookride{padding:16px;justify-content:center}.menu{flex-wrap:wrap}.dcard{flex:0 0 80%}}
+</style>
+</head>
+<body>
+
+<div id="preloader"><div class="spinner"></div></div>
+
+<div class="topbar"><div class="container">
+ <div class="social"><a href="#" title="Facebook">f</a><a href="#" title="Google+">g+</a><a href="#" title="Tumblr">t</a><a href="#" title="Dribbble">◎</a><a href="#" title="Twitter">t</a></div>
+ <div class="toplinks"><a data-page="contact">Enquiry</a><span>|</span><a data-page="contact">Cancellation</a><span>|</span><a data-page="booking">Booking Status</a><span>|</span><a data-page="service">Tariffs</a></div>
+</div></div>
+
+<div class="logobar"><div class="container">
+ <div class="logo" data-page="home1">
+  <svg viewBox="0 0 60 60"><rect width="60" height="60" rx="12" fill="#f7c600"/><path d="M12 16h36v9h-9v25h-9V25h-9z" fill="#111"/></svg>
+  <div><b>NATIONAL CAB</b><small>Always there for you</small></div>
+ </div>
+ <div class="hinfo"><svg viewBox="0 0 40 40"><path d="M20 3c-6.6 0-12 5.4-12 12 0 9 12 22 12 22s12-13 12-22c0-6.6-5.4-12-12-12zm0 16a4 4 0 110-8 4 4 0 010 8z" fill="#888"/></svg><p>A12 - Design Street,<br>Omaha, United States</p></div>
+ <div class="hinfo"><svg viewBox="0 0 40 40"><path d="M8 4l6 8-4 4c2 5 7 10 12 12l4-4 8 6-2 6c-1 2-3 3-5 2C14 36 4 26 3 10c-1-2 0-4 2-5z" fill="#888"/></svg><div><span class="lbl">CALL US ANY TIME:</span><div class="phone">+(01) 123 456 789</div></div></div>
+</div></div>
+
+<nav id="nav"><div class="container" style="padding:0"><div class="navwrap">
+ <ul class="menu">
+  <li class="active" data-group="home"><a data-page="home1">HOME</a><ul class="sub"><li><a data-page="home1">HOME 1</a></li><li><a data-page="home2">HOME 2</a></li></ul></li>
+  <li data-group="about"><a data-page="about">ABOUT US</a></li>
+  <li data-group="service"><a data-page="service">OUR SERVICES</a></li>
+  <li data-group="blog"><a data-page="blog">BLOG</a><ul class="sub"><li><a data-page="blog">BLOG</a></li><li><a data-page="single">SINGLE BLOG</a></li></ul></li>
+  <li data-group="faq"><a data-page="faq">FAQ</a><ul class="sub"><li><a data-page="faq">FAQ - DEFAULT</a></li><li><a data-page="faqacc">FAQ - ACCORDION</a></li></ul></li>
+  <li data-group="pages"><a data-page="booking">PAGES</a><ul class="sub"><li><a data-page="booking">ONLINE BOOKING</a></li><li><a data-page="error">404 - ERROR</a></li></ul></li>
+  <li data-group="contact"><a data-page="contact">CONTACT US</a></li>
+ </ul>
+ <div class="bookride" data-page="home1" data-scroll="#bookingForm">BOOK FOR A RIDE</div>
+</div></div></nav>
+
+<main>
+
+<!-- HOME 1 -->
+<section class="page active" id="p-home1">
+ <div class="hero" id="hero1">
+  <div class="slide on"><div class="bg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/3cf8e47a4-4530-490e-ba33-7dcef71b32a94928.png" alt="city"></div>
+   <div class="inner"><h1>A RELIABLE WAY TO TRAVEL</h1><p>Come and listen to a story about a man named Jed a poor mountaineer barely kept his family fed so lets make the most of this beautiful day since we are together it is a beautiful day in this neighborhood a beautiful day for a neighbor</p>
+   <div class="hbtns"><button class="btn btn-red" data-page="service">PURCHASE</button><button class="btn btn-outline" data-page="about">SEE MORE</button></div></div></div>
+  <div class="slide"><div class="bg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/6cf8e47a4-4530-490e-ba33-7dcef71b32a94347.png" alt="taxi"></div>
+   <div class="inner"><h1>WE OFFER THE BEST TAXI SERVICE</h1><p>Flying away on a wing and a prayer who could it be? Believe it or not its just me. Its time to play the music. Its time to light the lights. Its time to meet the Muppets on the Muppet Show tonight.</p>
+   <div class="hbtns"><button class="btn btn-red" data-page="booking">BOOK NOW</button><button class="btn btn-outline" data-page="service">OUR SERVICES</button></div></div></div>
+  <div class="slide"><div class="bg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/0cf8e47a4-4530-490e-ba33-7dcef71b32a99849.png" alt="fleet"></div>
+   <div class="inner"><h1>24 / 7 TAXI SERVICE IN THE CITY</h1><p>Thank you for being a friend. Travelled down the road and back again. Your heart is true youre a pal and a confidant. The first mate and his Skipper too will do their very best to make the others comfortable.</p>
+   <div class="hbtns"><button class="btn btn-red" data-page="contact">CONTACT US</button><button class="btn btn-outline" data-page="blog">READ MORE</button></div></div></div>
+  <div class="arrows"><button class="prev">‹</button><button class="next">›</button></div>
+  <div class="dots-nav" id="hdots"></div>
+ </div>
+
+ <div class="booking" id="bookingForm"><div class="container">
+  <h2>BOOK FOR A RIDE</h2><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <form class="bform" onsubmit="return toast(event,'Your booking request has been sent!')">
+   <div><label>Name</label><input placeholder="Enter Your Name Here" required></div>
+   <div><label>Phone Number</label><input placeholder="+ (01) xxx - xxx - xx" required></div>
+   <div><label>From</label><input placeholder="Starting Place" required></div>
+   <div><label>To</label><input placeholder="Destination" required></div>
+   <div><label>Date &amp; Time</label><input type="date"></div>
+   <div><label>&nbsp;</label><input type="time"></div>
+   <div><label>Passenger</label><input type="number" value="4" min="1" max="7"></div>
+   <div><label>Class</label><select><option>Business</option><option>Regular</option><option>Luxury</option><option>Airport Shuttle</option></select></div>
+   <div style="grid-column:1/-1"><button class="btn btn-red" style="width:100%">BOOK YOUR TRIP</button></div>
+  </form>
+ </div></div>
+
+ <div class="pad2"><div class="container">
+  <h2 class="sec-title">REASONS TO CHOOSE US</h2>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="rcards">
+   <div class="rcard"><div class="rimg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/4cf8e47a4-4530-490e-ba33-7dcef71b32a95325.png" alt="taxi"></div>
+    <div class="rbody"><h3>TRUST AND SAFETY</h3><p>The first mate and his Skipper too will do their very best to make the others in their tropic island nest the year.</p><span class="rmore">READ MORE</span></div></div>
+   <div class="rcard"><div class="rimg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/4cf8e47a4-4530-490e-ba33-7dcef71b32a96238.png" alt="taxi"></div>
+    <div class="rbody"><h3>FEEL THE COMFORT</h3><p>The first mate and his Skipper too will do their very best to make the others in their tropic island nest the year.</p><span class="rmore">READ MORE</span></div></div>
+   <div class="rcard"><div class="rimg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/1cf8e47a4-4530-490e-ba33-7dcef71b32a91375.png" alt="taxi"></div>
+    <div class="rbody"><h3>EXPERIENCED DRIVERS</h3><p>The first mate and his Skipper too will do their very best to make the others in their tropic island nest the year.</p><span class="rmore">READ MORE</span></div></div>
+  </div>
+ </div></div>
+
+ <div class="pad"><div class="container">
+  <h2 class="sec-title">DRIVERS ON YOUR SERVICE</h2>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div style="position:relative">
+   <button class="btn btn-outline" style="border-color:#ccc;color:#666;position:absolute;left:-16px;top:120px;z-index:4" onclick="dscroll(-1)">‹</button>
+   <div class="dtrack" id="dtrack"></div>
+   <button class="btn btn-outline" style="border-color:#ccc;color:#666;position:absolute;right:-16px;top:120px;z-index:4" onclick="dscroll(1)">›</button>
+  </div>
+ </div></div>
+
+ <div class="testi"><div class="container">
+  <h2 class="sec-title">WORDS FROM OUR CUSTOMERS</h2>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="mark">❝</div>
+  <blockquote id="tquote">Now the world do not move to the beat of just one drum what might be right for you may not be right for some makin their way the only way they know how that's just a little bit more than the law will allow wouldn't you like</blockquote>
+  <div class="who" id="twho">- Thomas Knoll</div>
+ </div></div>
+
+ <div class="pad2"><div class="container sa-grid">
+  <div class="sbox">
+   <div class="box"><svg viewBox="0 0 60 60"><path d="M8 34 Q10 26 20 25 L26 19 Q28 17 32 17 L44 17 Q48 17 50 21 L54 26 Q57 27 57 31 L57 36 Q57 39 54 39 L10 39 Q8 39 8 34Z" fill="#fff"/><circle cx="18" cy="40" r="5" fill="#fff"/><circle cx="46" cy="40" r="5" fill="#fff"/><path d="M30 8l4 4 8-9 3 3-11 12z" fill="#7ec84f"/></svg><div class="num" data-count="1200">0</div><div class="lbl">Successful Drives</div></div>
+   <div class="box"><svg viewBox="0 0 60 60"><path d="M30 46c-1-1-9-7-14-12-4-4-6-8-5-12 1-5 6-7 10-5 3 1 5 4 9 8 4-4 6-7 9-8 4-2 9 0 10 5 1 4-1 8-5 12-5 5-13 11-14 12z" fill="#fff"/></svg><div class="num" data-count="1000">0</div><div class="lbl">Happy Customers</div></div>
+   <div class="box"><svg viewBox="0 0 60 60"><circle cx="30" cy="18" r="9" fill="#fff"/><path d="M14 46 Q14 30 30 30 Q46 30 46 46Z" fill="#fff"/><path d="M6 30h10v6H6z" fill="#fff"/></svg><div class="num" data-count="350">0</div><div class="lbl">Talented Drivers</div></div>
+   <div class="box"><svg viewBox="0 0 60 60"><path d="M20 10a8 8 0 0116 0c0 6-8 16-8 16s-8-10-8-16z" fill="none" stroke="#fff" stroke-width="3"/><circle cx="28" cy="10" r="3" fill="#fff"/><path d="M40 34a6 6 0 0112 0c0 5-6 12-6 12s-6-7-6-12z" fill="none" stroke="#fff" stroke-width="3"/><path d="M14 46c6 6 20 6 30-2" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/></svg><div class="num" data-count="148">0</div><div class="lbl">Cities Covered</div></div>
+  </div>
+  <div class="appmid">
+   <h2>GET OUR<b>MOBILE APP</b></h2>
+   <p>Brady Bunch the Brady Bunch that's the way we all became the Brady Bunch. Goodbye gray sky</p>
+   <p>There's nothing can hold Me when I hold you. Feels so right it cant be wrong. Rockin' and rollin' all week long.</p>
+   <div class="badges"><div class="badge"><span>▶</span><div><small>GET IT ON</small><b>Google play</b></div></div><div class="badge"><span></span><div><small>Available on the</small><b>App Store</b></div></div></div>
+  </div>
+  <div class="screens">
+   <div class="scr"><div class="mini"></div><div class="m2"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/4cf8e47a4-4530-490e-ba33-7dcef71b32a91600.png" alt=""></div><div class="m3"></div><div class="m3"></div><div class="m4"></div></div>
+   <div class="scr"><div class="mini"></div><div class="m2"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/6cf8e47a4-4530-490e-ba33-7dcef71b32a95589.png" alt=""></div><div class="m3"></div><div class="m3"></div><div class="m4"></div></div>
+   <div class="scr"><div class="mini"></div><div class="m2"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/5cf8e47a4-4530-490e-ba33-7dcef71b32a97373.png" alt=""></div><div class="m3"></div><div class="m3"></div><div class="m4"></div></div>
+  </div>
+ </div></div>
+
+ <div class="pad"><div class="container">
+  <h2 class="sec-title">RECENT UPDATES FROM OUR BLOG</h2>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="bcards" id="bcards1"></div>
+ </div></div>
+</section>
+
+<!-- HOME 2 -->
+<section class="page" id="p-home2">
+ <div class="hero2">
+  <div class="bookpanel">
+   <h3>Book Your Taxi Now</h3>
+   <form onsubmit="return toast(event,'Taxi booking submitted successfully!')">
+    <div class="brow"><div><label>Name :</label><input placeholder="Your Name" required></div><div><label>Phone Number :</label><input placeholder="Enter Phone Num" required></div></div>
+    <div class="brow"><div><label>Pickup Place :</label><input placeholder="Start From"></div><div><label>Drop Place :</label><input placeholder="Drop To"></div></div>
+    <label>Date Pickup :</label><input type="date">
+    <div class="brow"><div><label>Time :</label><input type="time"></div><div><label>&nbsp;</label><select><option>AM</option><option>PM</option></select></div></div>
+    <button class="btn btn-red" style="width:100%;margin-top:20px">SUBMIT</button>
+   </form>
+  </div>
+  <div class="right"><div class="bg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/3cf8e47a4-4530-490e-ba33-7dcef71b32a99926.png" alt="times square"></div>
+   <h1>A RELIABLE WAY TO<br>TRAVEL AROUND</h1>
+   <p>We Offer The Best Taxi Service In The City</p>
+   <div class="hbtns"><button class="btn btn-red" data-page="about">Learn More</button><button class="btn btn-white" data-page="service">PURCHASE</button></div>
+  </div>
+ </div>
+
+ <div class="pad"><div class="container grid2">
+  <div style="overflow:hidden;border-radius:6px;height:380px"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/6cf8e47a4-4530-490e-ba33-7dcef71b32a95589.png" alt="yellow car"></div>
+  <div>
+   <div class="sec-sub" style="text-align:left">GET TO KNOW</div>
+   <h2 style="font-size:34px;margin-bottom:20px">WHO WE ARE</h2>
+   <p style="line-height:1.9;font-size:14.5px;margin-bottom:16px">The mate was a mighty sailin man the Skipper brave and sure. Five passengers set sail that day for a three hour tour a three hour tour.</p>
+   <p style="line-height:1.9;font-size:14.5px;margin-bottom:24px">Day for a three hour tour a three hour tour. These Happy Days are yours and mine Happy Days. Doin' it our way. Nothin's gonna turn us back now. Straight ahead and on the track. now. We're gonna</p>
+   <button class="btn btn-outline" style="border-color:var(--red);color:var(--red)" data-page="about">KNOW MORE</button>
+  </div>
+ </div></div>
+
+ <div class="pad2"><div class="container">
+  <h2 class="sec-title">SERVICES WE OFFER</h2>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="grid3" id="svcgrid"></div>
+ </div></div>
+
+ <div class="pad" style="background:var(--yellow)"><div class="container">
+  <h2 class="sec-title">VEHICLES IN OUR FLEET</h2>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="tabs"><button class="tab on" data-fleet="lux">LUXURY CARS</button><button class="tab" data-fleet="reg">REGULAR RIDER</button><button class="tab" data-fleet="air">AIRPORT SHUTTLE</button></div>
+  <div class="fleet">
+   <div class="fmain" id="fmain"></div>
+   <div class="fthumbs"><div class="ft on"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/6cf8e47a4-4530-490e-ba33-7dcef71b32a95589.png" alt=""></div><div class="ft"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/3cf8e47a4-4530-490e-ba33-7dcef71b32a98935.png" alt=""></div><div class="ft"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/4cf8e47a4-4530-490e-ba33-7dcef71b32a96238.png" alt=""></div></div>
+   <div class="ftable"><div class="thead"><button class="on">CAB DETAILS</button><button>CUSTOMER FEEDBACK</button></div><div id="fleetRows"></div></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="p-about">
+ <div class="banner"><div class="bg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/0cf8e47a4-4530-490e-ba33-7dcef71b32a99849.png" alt=""></div>
+  <div class="inner"><h1>ABOUT US</h1><div class="line"></div><div class="crumb"><a data-page="home1">Home</a> &nbsp;›&nbsp; <b>About Us</b></div></div></div>
+ <div class="pad"><div class="container grid2">
+  <div style="overflow:hidden;border-radius:6px;height:400px"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/4cf8e47a4-4530-490e-ba33-7dcef71b32a95325.png" alt="taxi"></div>
+  <div><h2 style="font-size:30px;margin-bottom:18px">HERE IS WHO WE ARE</h2>
+   <p style="line-height:1.9;margin-bottom:14px">The mate was a mighty sailin man the Skipper brave and sure. Five passengers set sail that day for a three hour tour a three hour tour.</p>
+   <p style="line-height:1.9;margin-bottom:24px">Day for a three hour tour a three hour tour. These Happy Days are yours and mine Happy Days. Doin' it our way. Nothin's gonna turn us back now. Straight ahead and on the track now.</p>
+   <button class="btn btn-red" data-page="contact">CONTACT US</button></div>
+ </div></div>
+ <div class="pad2"><div class="container">
+  <h2 class="sec-title">WHAT WE DO FOR YOU</h2>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="grid3" id="svcgrid2"></div>
+ </div></div>
+</section>
+
+<!-- SERVICE -->
+<section class="page" id="p-service">
+ <div class="banner"><div class="bg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/1cf8e47a4-4530-490e-ba33-7dcef71b32a98419.png" alt=""></div>
+  <div class="inner"><h1>SERVICE</h1><div class="line"></div><div class="crumb"><a data-page="home1">Home</a> &nbsp;›&nbsp; <b>Our Services</b></div></div></div>
+ <div class="pad"><div class="container">
+  <h2 class="sec-title">VEHICLES IN OUR FLEET</h2>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="tabs"><button class="tab on" data-fleet="lux">LUXURY CARS</button><button class="tab" data-fleet="reg">REGULAR RIDER</button><button class="tab" data-fleet="air">AIRPORT SHUTTLE</button></div>
+  <div class="fleet">
+   <div class="fmain" id="fmain2"></div>
+   <div class="fthumbs"><div class="ft on"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/6cf8e47a4-4530-490e-ba33-7dcef71b32a95589.png" alt=""></div><div class="ft"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/3cf8e47a4-4530-490e-ba33-7dcef71b32a98935.png" alt=""></div><div class="ft"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/4cf8e47a4-4530-490e-ba33-7dcef71b32a96238.png" alt=""></div></div>
+   <div class="ftable"><div class="thead"><button class="on">CAB DETAILS</button><button>CUSTOMER FEEDBACK</button></div><div id="fleetRows2"></div></div>
+  </div>
+ </div></div>
+ <div class="pad2"><div class="container">
+  <h2 class="sec-title">OUR CLIENTS AND PARTNERS</h2>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="grid3" style="opacity:.6">
+   <div class="icard" style="text-align:center"><svg viewBox="0 0 60 60" style="margin:0 auto"><circle cx="30" cy="30" r="26" fill="none" stroke="#333" stroke-width="3"/><text x="30" y="36" text-anchor="middle" font-family="Oswald" font-size="14" fill="#333">TAXI</text></svg></div>
+   <div class="icard" style="text-align:center"><svg viewBox="0 0 60 60" style="margin:0 auto"><path d="M8 40 L30 12 L52 40Z" fill="none" stroke="#333" stroke-width="3"/><text x="30" y="36" text-anchor="middle" font-family="Oswald" font-size="9" fill="#333">TAXI</text></svg></div>
+   <div class="icard" style="text-align:center"><svg viewBox="0 0 60 60" style="margin:0 auto"><rect x="8" y="20" width="44" height="20" rx="10" fill="none" stroke="#333" stroke-width="3"/><text x="30" y="34" text-anchor="middle" font-family="Oswald" font-size="10" fill="#333">TAXI</text></svg></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- BLOG -->
+<section class="page" id="p-blog">
+ <div class="banner"><div class="bg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/0cf8e47a4-4530-490e-ba33-7dcef71b32a96439.png" alt=""></div>
+  <div class="inner"><h1>BLOG POSTS</h1><div class="line"></div><div class="crumb"><a data-page="home1">Home</a> &nbsp;›&nbsp; <a data-page="blog">Blog</a> &nbsp;›&nbsp; <b>Blog Post</b></div></div></div>
+ <div class="pad"><div class="container bloggrid">
+  <div id="blogposts"></div>
+  <aside>
+   <div class="widget"><h4>SEARCH</h4><div class="srch"><input placeholder="Search..."><button>🔍</button></div></div>
+   <div class="widget"><h4>CATEGORIES</h4>
+    <div class="cat"><span>Taxi</span><b>09</b></div><div class="cat"><span>Party Contract</span><b>52</b></div><div class="cat"><span>Interstate Tour</span><b>36</b></div><div class="cat"><span>Reservation</span><b>78</b></div><div class="cat"><span>Cab</span><b>66</b></div><div class="cat"><span>Luxury Car</span><b>15</b></div></div>
+   <div class="widget"><h4>RECENT POST</h4>
+    <div class="rpost"><div class="rp"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/3cf8e47a4-4530-490e-ba33-7dcef71b32a98637.png" alt=""></div><div><h5>POOR MOUNTAINEER BARELY KEPT HIS FAMILY</h5><span>July 07, 2015</span></div></div>
+    <div class="rpost"><div class="rp"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/2cf8e47a4-4530-490e-ba33-7dcef71b32a95295.png" alt=""></div><div><h5>CARD ATTACHED WOULD SAY THANK YOU FOR BEING</h5><span>July 07, 2015</span></div></div>
+    <div class="rpost"><div class="rp"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/0cf8e47a4-4530-490e-ba33-7dcef71b32a99397.png" alt=""></div><div><h5>TELL ME HOW TO GET HOW TO GET TO SESAME STREET</h5><span>July 07, 2015</span></div></div></div>
+   <div class="widget"><h4>POPULAR TAGS</h4><div class="tags"><a href="#">Amazing</a><a href="#">Envato</a><a href="#">Themes</a><a href="#">Clean</a><a href="#">Responsiveness</a><a href="#">SEO</a><a href="#">Mobile</a><a href="#">Ios</a><a href="#">Flat</a><a href="#">Design</a></div></div>
+   <div class="widget"><h4>ARCHIVES</h4><div class="cat"><span>March 2015</span><b>11</b></div><div class="cat"><span>January 2015</span><b>36</b></div><div class="cat"><span>December 2015</span><b>18</b></div><div class="cat"><span>August 2014</span><b>20</b></div><div class="cat"><span>July 2014</span><b>12</b></div></div>
+  </aside>
+ </div></div>
+</section>
+
+<!-- SINGLE BLOG -->
+<section class="page" id="p-single">
+ <div class="banner"><div class="bg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/4cf8e47a4-4530-490e-ba33-7dcef71b32a91600.png" alt=""></div>
+  <div class="inner"><h1>POST SINGLE</h1><div class="line"></div><div class="crumb"><a data-page="home1">Home</a> &nbsp;›&nbsp; <a data-page="blog">Blog</a> &nbsp;›&nbsp; <b>Post - Single</b></div></div></div>
+ <div class="pad"><div class="container bloggrid">
+  <div>
+   <div class="post"><div class="pimg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/3cf8e47a4-4530-490e-ba33-7dcef71b32a98637.png" alt="taxis"></div>
+    <div class="pmeta"><span>Posted By Admin &nbsp;|&nbsp; On 22 Aug 2015</span><span>♡ Favorite 18 &nbsp; 💬 Comments 14</span></div>
+    <div class="pmeta" style="background:#191c22"><span>Category: Interstate Tour</span><span>Cab, Taxi, Rent, Hire, Trip</span></div>
+    <div class="pbody"><h3>WELL TRAINED DRIVERS ON DUTY</h3>
+     <p>Come and listen to a story about a man named Jed a poor mountaineer barely kept his family fed so lets make the most of this beautiful day since we're together It is a beautiful day in this neighborhood a beautiful day for a neighbor would you be mine. Could you be mine? Its a neighborly day in this beautywood a neighborly day for a beauty. Would you be mine.</p>
+     <div class="share" style="margin-top:20px"><span style="font-size:13px;margin-right:10px">Share:</span><a href="#" style="background:#3b5998">f</a><a href="#" style="background:#1da1f2">t</a><a href="#" style="background:#dd4b39">g+</a><a href="#" style="background:#0077b5">in</a></div></div></div>
+   <h3 style="margin:36px 0 10px">COMMENTS (3)</h3>
+   <div class="cmt"><div class="ava"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/4cf8e47a4-4530-490e-ba33-7dcef71b32a93286.png" alt=""></div><div style="flex:1"><h5>ELVIS MARTIN</h5><div class="date">Sep 10, 2015</div><p>You bet your life Speed Racer he will see it through. Its mission - to explore strange new worlds to seek out new life and new civilizations to boldly go where no man has gone before.</p><button class="reply">REPLY</button></div></div>
+   <div class="cmt" style="margin-left:60px"><div class="ava"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/1cf8e47a4-4530-490e-ba33-7dcef71b32a99859.png" alt=""></div><div style="flex:1"><h5>MIRIYAM SCOTT</h5><div class="date">Sep 11, 2015</div><p>Believe all you've ever saw Been in trouble with the law since the day they was born. Now were up in the big leagues getting our turn at bat. We're gonna do it. On your mark get set and go now.</p><button class="reply">REPLY</button></div></div>
+   <h3 style="margin:36px 0 18px">LEAVE YOUR COMMENT</h3>
+   <form class="cform" onsubmit="return toast(event,'Comment posted, thank you!')">
+    <div class="brow"><input placeholder="NAME" required><input placeholder="EMAIL ADDRESS" required></div>
+    <textarea placeholder="YOUR COMMENT" required></textarea>
+    <button class="btn btn-red">POST COMMENT</button></form>
+  </div>
+  <aside>
+   <div class="widget"><h4>SEARCH</h4><div class="srch"><input placeholder="Search..."><button>🔍</button></div></div>
+   <div class="widget"><h4>CATEGORIES</h4><div class="cat"><span>Taxi</span><b>09</b></div><div class="cat"><span>Party Contract</span><b>52</b></div><div class="cat"><span>Interstate Tour</span><b>36</b></div><div class="cat"><span>Reservation</span><b>78</b></div><div class="cat"><span>Cab</span><b>66</b></div></div>
+   <div class="widget"><h4>RECENT POST</h4><div class="rpost"><div class="rp"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/3cf8e47a4-4530-490e-ba33-7dcef71b32a98637.png" alt=""></div><div><h5>POOR MOUNTAINEER BARELY KEPT HIS FAMILY</h5><span>July 07, 2015</span></div></div><div class="rpost"><div class="rp"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/2cf8e47a4-4530-490e-ba33-7dcef71b32a95295.png" alt=""></div><div><h5>CARD ATTACHED WOULD SAY THANK YOU FOR BEING</h5><span>July 07, 2015</span></div></div></div>
+   <div class="widget"><h4>POPULAR TAGS</h4><div class="tags"><a href="#">Amazing</a><a href="#">Envato</a><a href="#">Themes</a><a href="#">Clean</a><a href="#">SEO</a><a href="#">Mobile</a></div></div>
+  </aside>
+ </div></div>
+</section>
+
+<!-- FAQ DEFAULT -->
+<section class="page" id="p-faq">
+ <div class="banner"><div class="bg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/5cf8e47a4-4530-490e-ba33-7dcef71b32a97373.png" alt=""></div>
+  <div class="inner"><h1>FREQUENTLY ASKED QUESTIONS</h1><div class="line"></div><div class="crumb"><a data-page="home1">Home</a> &nbsp;›&nbsp; <b>FAQ - Default</b></div></div></div>
+ <div class="pad"><div class="container" style="max-width:900px">
+  <h2 style="font-size:26px;margin-bottom:30px">FREQUENTLY ASKED QUESTIONS</h2>
+  <div id="faqList"></div>
+ </div></div>
+</section>
+
+<!-- FAQ ACCORDION -->
+<section class="page" id="p-faqacc">
+ <div class="banner"><div class="bg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/5cf8e47a4-4530-490e-ba33-7dcef71b32a97373.png" alt=""></div>
+  <div class="inner"><h1>FREQUENTLY ASKED QUESTIONS</h1><div class="line"></div><div class="crumb"><a data-page="home1">Home</a> &nbsp;›&nbsp; <b>FAQ - Accordion</b></div></div></div>
+ <div class="pad"><div class="container bloggrid">
+  <div id="accordions"></div>
+  <aside>
+   <div class="widget"><h4>SEARCH</h4><div class="srch"><input placeholder="Search..."><button>🔍</button></div></div>
+   <div class="widget"><h4>CATEGORIES</h4><div class="cat"><span>Taxi</span><b>09</b></div><div class="cat"><span>Party Contract</span><b>52</b></div><div class="cat"><span>Interstate Tour</span><b>36</b></div><div class="cat"><span>Reservation</span><b>78</b></div><div class="cat"><span>Cab</span><b>66</b></div><div class="cat"><span>Luxury Car</span><b>15</b></div></div>
+   <div class="widget"><h4>RECENT POST</h4><div class="rpost"><div class="rp"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/3cf8e47a4-4530-490e-ba33-7dcef71b32a98637.png" alt=""></div><div><h5>POOR MOUNTAINEER BARELY KEPT HIS FAMILY</h5><span>July 07, 2015</span></div></div><div class="rpost"><div class="rp"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/2cf8e47a4-4530-490e-ba33-7dcef71b32a95295.png" alt=""></div><div><h5>CARD ATTACHED WOULD SAY THANK YOU FOR BEING</h5><span>July 07, 2015</span></div></div></div>
+  </aside>
+ </div></div>
+</section>
+
+<!-- BOOKING -->
+<section class="page" id="p-booking">
+ <div class="banner"><div class="bg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/6cf8e47a4-4530-490e-ba33-7dcef71b32a94347.png" alt=""></div>
+  <div class="inner"><h1>ONLINE TAXI BOOKING</h1><div class="line"></div><div class="crumb"><a data-page="home1">Home</a> &nbsp;›&nbsp; <a data-page="booking">Pages</a> &nbsp;›&nbsp; <b>Booking</b></div></div></div>
+ <div class="pad"><div class="container" style="max-width:860px">
+  <h2 style="font-size:24px;margin-bottom:8px">BOOK YOUR TAXI ONLINE</h2>
+  <div class="dots" style="justify-content:flex-start;margin-bottom:34px"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <form onsubmit="return toast(event,'Booking confirmed! Our driver will contact you shortly.')">
+   <h3 style="font-size:18px;margin-bottom:20px">PERSONAL DETAILS</h3>
+   <div class="brow" style="margin-bottom:14px"><div><label style="display:block;font-size:13px;margin-bottom:6px">Name</label><input style="width:100%;padding:12px;border:1px solid #ddd" placeholder="Enter Your Name Here" required></div><div><label style="display:block;font-size:13px;margin-bottom:6px">Phone Number</label><input style="width:100%;padding:12px;border:1px solid #ddd" placeholder="+ (01) xxx - xxx - xx" required></div></div>
+   <div class="brow" style="margin-bottom:14px"><div><label style="display:block;font-size:13px;margin-bottom:6px">E-Mail</label><input type="email" style="width:100%;padding:12px;border:1px solid #ddd" placeholder="Your E-Mail" required></div><div><label style="display:block;font-size:13px;margin-bottom:6px">State</label><select style="width:100%;padding:12px;border:1px solid #ddd"><option>Select Your State</option><option>Nebraska</option><option>New York</option></select></div></div>
+   <div class="brow" style="margin-bottom:14px"><div><label style="display:block;font-size:13px;margin-bottom:6px">City</label><select style="width:100%;padding:12px;border:1px solid #ddd"><option>Select Your City</option><option>Omaha</option><option>Buffalo</option></select></div><div><label style="display:block;font-size:13px;margin-bottom:6px">Zip Code</label><input style="width:100%;padding:12px;border:1px solid #ddd" placeholder="Your Postal Code"></div></div>
+   <h3 style="font-size:18px;margin:34px 0 20px">BOOKING DETAILS</h3>
+   <div class="brow" style="margin-bottom:14px"><div><label style="display:block;font-size:13px;margin-bottom:6px">From</label><input style="width:100%;padding:12px;border:1px solid #ddd" placeholder="place, City" required></div><div><label style="display:block;font-size:13px;margin-bottom:6px">To</label><input style="width:100%;padding:12px;border:1px solid #ddd" placeholder="place, City" required></div></div>
+   <div class="brow" style="margin-bottom:14px"><div><label style="display:block;font-size:13px;margin-bottom:6px">Taxi Type</label><select style="width:100%;padding:12px;border:1px solid #ddd"><option>Select The Taxi Type</option><option>Luxury Car</option><option>Regular Rider</option><option>Airport Shuttle</option></select></div><div><label style="display:block;font-size:13px;margin-bottom:6px">Number Of Passengers</label><input type="number" style="width:100%;padding:12px;border:1px solid #ddd" placeholder="Enter The Number of Passengers"></div></div>
+   <div class="brow" style="margin-bottom:14px"><div><label style="display:block;font-size:13px;margin-bottom:6px">Pickup Date</label><input type="date" style="width:100%;padding:12px;border:1px solid #ddd"></div><div><label style="display:block;font-size:13px;margin-bottom:6px">Pickup Time</label><input type="time" style="width:100%;padding:12px;border:1px solid #ddd"></div></div>
+   <label style="font-size:14px;display:flex;gap:8px;margin:18px 0 24px"><input type="checkbox" required> I understand and agree with the Terms of Service and Cancellation / Refund policy</label>
+   <button class="btn btn-red">BOOK YOUR TRIP</button>
+  </form>
+ </div></div>
+</section>
+
+<!-- 404 -->
+<section class="page" id="p-error">
+ <div class="banner"><div class="bg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/3cf8e47a4-4530-490e-ba33-7dcef71b32a94928.png" alt=""></div>
+  <div class="inner"><h1>PAGE NOT FOUND</h1><div class="line"></div><div class="crumb"><a data-page="home1">Home</a> &nbsp;›&nbsp; <b>404 - Error</b></div></div></div>
+ <div class="err container">
+  <h2>SORRY, THE PAGE YOU ARE LOOKING WAS NOT FOUND</h2>
+  <div class="art"><svg viewBox="0 0 560 320"><ellipse cx="280" cy="300" rx="240" ry="14" fill="#eee"/><path d="M330 40h170q18 0 18 18v90q0 18-18 18H360l-40 30 8-30h-8q-30 0-30-30V58q0-18 18-18z" fill="#f7c600"/><text x="415" y="120" font-family="Oswald" font-size="64" font-weight="700" fill="#111">404</text><path d="M120 200 Q125 160 170 155 L195 125 Q205 115 225 115 L330 115 Q350 115 362 130 L385 158 Q410 162 415 180 L418 200 Q420 218 400 218 L135 218 Q115 218 120 200Z" fill="#111"/><path d="M200 158 L222 128 L262 128 L262 158Z" fill="#fff"/><path d="M270 128 L318 128 L348 158 L270 158Z" fill="#fff"/><circle cx="185" cy="218" r="26" fill="#111"/><circle cx="185" cy="218" r="11" fill="#f7c600"/><circle cx="355" cy="218" r="26" fill="#111"/><circle cx="355" cy="218" r="11" fill="#f7c600"/><circle cx="160" cy="180" r="14" fill="#f7c600"/><circle cx="160" cy="180" r="6" fill="#111"/><circle cx="300" cy="180" r="14" fill="#f7c600"/><circle cx="300" cy="180" r="6" fill="#111"/><rect x="238" y="96" width="34" height="18" fill="#f7c600"/></svg></div>
+  <div class="btns"><button class="btn" onclick="history.back()">← PREVIOUS PAGE</button><button class="btn" data-page="home1">GO TO HOME PAGE</button></div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="p-contact">
+ <div class="banner"><div class="bg"><img src="https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/1cf8e47a4-4530-490e-ba33-7dcef71b32a98419.png" alt=""></div>
+  <div class="inner"><h1>CONTACT US</h1><div class="line"></div><div class="crumb"><a data-page="home1">Home</a> &nbsp;›&nbsp; <b>Contact</b></div></div></div>
+ <div class="pad"><div class="container grid2">
+  <div>
+   <h2 style="font-size:26px;margin-bottom:18px">GET IN TOUCH</h2>
+   <p style="line-height:1.9;margin-bottom:26px">Hello we are Comre. We are here to provide you the best offers through our coupons. Hello we are We are here to provide you coupons.</p>
+   <div class="finfo" style="color:#555"><svg viewBox="0 0 40 40"><path d="M20 3c-6.6 0-12 5.4-12 12 0 9 12 22 12 22s12-13 12-22c0-6.6-5.4-12-12-12zm0 16a4 4 0 110-8 4 4 0 010 8z" fill="#999"/></svg><p><b>A12 - Design Street,</b><br>Omaha, United States</p></div>
+   <div class="finfo" style="color:#555"><svg viewBox="0 0 40 40"><path d="M8 4l6 8-4 4c2 5 7 10 12 12l4-4 8 6-2 6c-1 2-3 3-5 2C14 36 4 26 3 10c-1-2 0-4 2-5z" fill="#999"/></svg><p><b>Customer Support :</b><br>+124 45 76 678</p></div>
+   <div class="finfo" style="color:#555"><svg viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="24" rx="3" fill="none" stroke="#999" stroke-width="2.5"/><path d="M4 10l16 12 16-12" fill="none" stroke="#999" stroke-width="2.5"/></svg><p><b>Email :</b><br>mail@NationalCab.com</p></div>
+  </div>
+  <form class="cform" onsubmit="return toast(event,'Message sent successfully!')">
+   <div class="brow"><input placeholder="YOUR NAME" required><input type="email" placeholder="E-MAIL ADDRESS" required></div>
+   <div class="brow"><input placeholder="PHONE"><input placeholder="SUBJECT"></div>
+   <textarea placeholder="MESSAGE" required></textarea>
+   <button class="btn btn-red">SEND MESSAGE</button>
+  </form>
+ </div></div>
+</section>
+
+</main>
+
+<div class="checker"></div>
+<footer><div class="container fgrid">
+ <div><h4>SUBSCRIBE TO MAIL!</h4><p style="margin-bottom:20px">Get our Daily email n.ewsletter with Special Services, Updates, Offers and more</p>
+  <form class="fsub" onsubmit="return toast(event,'Subscribed to newsletter!')"><input type="email" placeholder="EMAIL ADDRESS" required><button>SIGNUP</button></form>
+  <div class="fsocial"><a href="#">f</a><a href="#">g+</a><a href="#">t</a><a href="#">◎</a><a href="#">in</a><a href="#">t</a></div></div>
+ <div><h4>WE GLAD TO OFFER</h4><ul class="flist">
+  <li>24 / 7 Taxi Service To Any Where Around The City</li><li>Sending Taxi Booking Alert By SMS</li><li>GPS Tracking System For Location Guessing</li><li>Instant Printed Bills In Car On Departure</li><li>Magazine And News Papers For Reading On Ride</li><li>Credit And Debit Card Payment Available</li></ul></div>
+ <div><h4>ABOUT US</h4><p style="margin-bottom:26px">Hello we are Comre. We are here to provide you the best offers through our coupons. Hello we are We are here to provide you coupons.</p>
+  <div class="finfo"><svg viewBox="0 0 40 40"><path d="M20 3c-6.6 0-12 5.4-12 12 0 9 12 22 12 22s12-13 12-22c0-6.6-5.4-12-12-12z" fill="none" stroke="#bbb" stroke-width="2.5"/></svg><p><b>A12 - Design Street,</b><br>Omaha, United States</p></div>
+  <div class="finfo"><svg viewBox="0 0 40 40"><rect x="12" y="4" width="16" height="32" rx="3" fill="none" stroke="#bbb" stroke-width="2.5"/></svg><p><b>Customer Support :</b><br>+124 45 76 678</p></div>
+  <div class="finfo"><svg viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="24" rx="3" fill="none" stroke="#bbb" stroke-width="2.5"/><path d="M4 10l16 12 16-12" fill="none" stroke="#bbb" stroke-width="2.5"/></svg><p><b>Email :</b><br>mail@NationalCab.com</p></div></div>
+</div>
+<div class="container"><div class="fbot"><div><a data-page="faq">FAQ</a> | <a data-page="blog">NEWS</a> | <a data-page="contact">CLIENT SUPPORT</a></div><div>COPYRIGHTS © 2015 NATIONAL CAB. ALL RIGHTS RESERVED</div></div></div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* DATA */
+const drivers=[
+ {n:"William Turner",r:"Limousine Driver",s:"Senior",st:4,img:"https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/6cf8e47a4-4530-490e-ba33-7dcef71b32a95472.png"},
+ {n:"Johny Roges",r:"Sedan Driver",s:"Senior",st:5,img:"https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/4cf8e47a4-4530-490e-ba33-7dcef71b32a93286.png"},
+ {n:"Altrin Mosea",r:"SUV Driver",s:"Expert",st:5,img:"https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/1cf8e47a4-4530-490e-ba33-7dcef71b32a99859.png"},
+ {n:"Luther King",r:"Sedan Driver",s:"Starter",st:3,img:"https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/2cf8e47a4-4530-490e-ba33-7dcef71b32a97809.png"},
+ {n:"David Warner",r:"Luxury Driver",s:"Senior",st:4,img:"https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/6cf8e47a4-4530-490e-ba33-7dcef71b32a95472.png"}];
+const blogData=[
+ {t:"WELL TRAINED DRIVERS ON DUTY",d:"On 22 Aug 2015",c:"Interstate Tour",tg:"Cab, Taxi, Rent, Hire, Trip",f:18,cm:14,img:"https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/3cf8e47a4-4530-490e-ba33-7dcef71b32a98637.png"},
+ {t:"GOT THE AIRPORT SHUTTLE CONTRACT",d:"On 14 Sep 2015",c:"Contract",tg:"Pickup, Airport, paid",f:22,cm:18,img:"https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/0cf8e47a4-4530-490e-ba33-7dcef71b32a99849.png"},
+ {t:"WHY SHOULD COMPANIES OFFER TAXI",d:"On 30 Oct 2015",c:"Company Taxi",tg:"City, Service, Taxi, Cab",f:18,cm:16,img:"https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/2cf8e47a4-4530-490e-ba33-7dcef71b32a95295.png"}];
+const svcData=[
+ {t:"GENUINE APPROACH",p:"Come and dance on our floor. Take a step that is new. We've a loveable space that needs your face threes company too."},
+ {t:"HOME PICKUP",p:"Come and dance on our floor. Take a step that is new. We've a loveable space that needs your face threes company too."},
+ {t:"AIRPORT TRANSPORTATION",p:"Come and dance on our floor. Take a step that is new. We've a loveable space that needs your face threes company too."},
+ {t:"ONE WAY RENTAL",p:"Got a dream and we just know now we are gonna make us dream come and we know flipper lives in a world."},
+ {t:"COMPANY CONTRACT",p:"Got a dream and we just know now we are gonna make us dream come and we know flipper lives in a world."},
+ {t:"TRAVEL AROUND ANYWHERE",p:"No one you see is smarter than he. The mate was a mighty sailin man Skip brave and sure Five."}];
+const svcIcons=['<path d="M30 6a10 10 0 100 20 10 10 0 000-20zm-14 26q-6 4-6 12v10h40v-10q0-8-6-12z" fill="none" stroke="#d0202e" stroke-width="3"/>','<rect x="14" y="10" width="32" height="40" rx="4" fill="none" stroke="#d0202e" stroke-width="3"/><circle cx="30" cy="24" r="6" fill="none" stroke="#d0202e" stroke-width="3"/>','<circle cx="30" cy="30" r="24" fill="none" stroke="#d0202e" stroke-width="3"/><path d="M18 34 L30 14 L42 34 L30 28Z" fill="#d0202e"/>','<path d="M30 8a14 14 0 018 26v6H22v-6A14 14 0 0130 8z" fill="none" stroke="#d0202e" stroke-width="3"/><path d="M24 46h12M26 52h8" stroke="#d0202e" stroke-width="3"/>','<rect x="16" y="8" width="28" height="44" fill="none" stroke="#d0202e" stroke-width="3"/><path d="M22 16h4M30 16h4M38 16h2M22 26h4M30 26h4M22 36h4M30 36h4" stroke="#d0202e" stroke-width="3"/>','<path d="M10 40 L30 12 L50 40Z" fill="none" stroke="#d0202e" stroke-width="3"/><circle cx="30" cy="30" r="4" fill="#d0202e"/>'];
+const fleet={
+ lux:{cap:"3 + 1 Driver",fare:"$12 / Km (Day Travel)",spd:"80Km / hr - City Limit",av:"Offering Anytime",img:"https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/6cf8e47a4-4530-490e-ba33-7dcef71b32a95589.png"},
+ reg:{cap:"4 + 1 Driver",fare:"$6 / Km (Day Travel)",spd:"60Km / hr - City Limit",av:"Offering Anytime",img:"https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/4cf8e47a4-4530-490e-ba33-7dcef71b32a96238.png"},
+ air:{cap:"7 + 1 Driver",fare:"$9 / Km (Day Travel)",spd:"70Km / hr - City Limit",av:"Airport Pickup 24/7",img:"https://image.qwenlm.ai/public_source/2bec9166-8953-4641-8fb0-8b78029b31ff/3cf8e47a4-4530-490e-ba33-7dcef71b32a98935.png"}};
+const faqs=[
+ {q:"HOW DO I BOOK FOR A RIDE WITH YOUR TAXI?",a:"Come and listen to a story about a man named Jed a poor mountaineer barely kept his family fed so lets make the most of this beautiful day since we're together It is a beautiful day in this neighborhood a beautiful day for a neighbor would you be mine. Could you be mine? Its a neighborly day in this beautywood a neighborly day for a beauty. Would you be mine."},
+ {q:"WHAT ARE THE DIFFERENT MODES OF PAYMENT YOU SUPPORT?",a:"Thank you for being a friend. Travelled down the road and back again. Your heart is true youre a pal and a confidant. The final frontier. These are the voyages of the Starship Enterprise The Love Boat soon will be making."},
+ {q:"CAN I BOOK YOUR TAXI FOR SOMEONE ELSE USING MY CREDIT/DEBIT CARD?",a:"I never thought I could feel so free. Flying away on a wing and a prayer. Who could it be? Believe it or not its just me. Its time to play the music. Its time to light the lights. Its time to meet the Muppets on the Muppet Show tonight. we might as well say... Would you be mine? Could you be mine? Won't you be my neighbor."},
+ {q:"WHAT IF THE CAR DOESN'T SHOW UP?",a:"Thank you for being a friend. Travelled down the road and back again. Your heart is true youre a pal and a confidant. The first mate and his Skipper too will do their very best to make the others in their tropic island nest. One two three four five six seven eight Sclemeel schlemazel hasenfeffer incorporated!"},
+ {q:"DO I NEED TO REGISTER ON YOUR SITE TO BOOK A TAXI?",a:"Well we're movin' on up to the east side to a deluxe apartment in the sky. Just two good ol' boys Wouldn't change if they could. Fightin' each other on the road taillights, meet me at the center of the earth and around the world all the way to Cheyenne."},
+ {q:"WHICH ARE THE LOCATIONS OF OPERATION AT THE MOMENT?",a:"The ship set ground on the shore of this uncharted desert isle with Gilligan the Skipper too the millionaire and his wife. Here's the story of a man named Brady who was busy with three boys of his own."},
+ {q:"IS THERE ANY SURCHARGE APPLIED TO MY STANDARD FARE?",a:"Mission: To go where no man has gone before. To boldly go where no one has gone before. Its fate that we do always come here? I guess well never know. Its like a kind of torture to have to watch the show. Come and play."}];
+const faqIcons=['<circle cx="30" cy="30" r="24" fill="none" stroke="#d0202e" stroke-width="3"/><path d="M30 18v14M30 40v2" stroke="#d0202e" stroke-width="4"/>','<rect x="8" y="18" width="44" height="26" rx="4" fill="none" stroke="#d0202e" stroke-width="3"/><path d="M8 26h44" stroke="#d0202e" stroke-width="3"/>','<rect x="8" y="18" width="44" height="26" rx="4" fill="none" stroke="#d0202e" stroke-width="3"/><path d="M14 30h10M36 30h10" stroke="#d0202e" stroke-width="3"/>','<path d="M10 38 Q12 26 26 25 L34 16 Q37 13 42 13 L50 13 Q54 13 55 18 L56 24 Q58 30 52 32 L14 34 Q10 34 10 38Z" fill="none" stroke="#d0202e" stroke-width="3"/>','<rect x="14" y="10" width="32" height="40" rx="3" fill="none" stroke="#d0202e" stroke-width="3"/><path d="M22 20h16M22 30h16M22 40h10" stroke="#d0202e" stroke-width="3"/>','<path d="M30 8a12 12 0 0112 12c0 9-12 22-12 22S18 29 18 20A12 12 0 0130 8z" fill="none" stroke="#d0202e" stroke-width="3"/><circle cx="30" cy="20" r="4" fill="#d0202e"/>','<path d="M30 8a14 14 0 018 26v6H22v-6A14 14 0 0130 8z" fill="none" stroke="#d0202e" stroke-width="3"/><path d="M24 46h12" stroke="#d0202e" stroke-width="3"/>'];
+const quotes=[
+ ["Now the world do not move to the beat of just one drum what might be right for you may not be right for some makin their way the only way they know how that's just a little bit more than the law will allow wouldn't you like","- Thomas Knoll"],
+ ["Believe it or not its just me. Its time to play the music. Its time to light the lights. Its time to meet the Muppets on the Muppet Show tonight. we might as well say Would you be mine?","- Elvis Martin"],
+ ["A story of a man named Brady who was busy with three boys of his own. Here is the story of a man named Jed a poor mountaineer barely kept his family fed.","- Miriyam Scott"]];
+
+/* RENDER */
+document.getElementById('dtrack').innerHTML=drivers.map(d=>`<div class="dcard"><div class="dimg"><img src="${d.img}" alt="${d.n}"></div>
+ <div class="dinfo"><h4>${d.n}</h4><div class="role">${d.r}</div><div class="skill">Skill Level: ${d.s}</div><div class="stars">${'★'.repeat(d.st)}${'☆'.repeat(5-d.st)}</div></div>
+ <div class="doverlay"><h4>${d.n}</h4><div class="role">${d.r} · Skill Level: ${d.s}</div><div class="dsocial"><a>f</a><a>g+</a><a>t</a><a>in</a></div></div></div>`).join('')+
+ `<div class="dcard hire"><div class="dimg"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#e9e9e9"/><path d="M30 120 Q30 82 60 82 Q90 82 90 120Z" fill="#222"/><circle cx="60" cy="55" r="19" fill="#222"/><path d="M40 48 h40 v-4 q0-13 -20-13 t-20 13z" fill="#111"/><rect x="38" y="44" width="44" height="6" rx="3" fill="#111"/></svg></div><div class="dinfo" style="justify-content:center;text-align:center"><h4>WE ARE HIRING</h4></div></div>`;
+
+const bcard=b=>`<div class="bcard"><div class="bimg"><img src="${b.img}" alt=""></div>
+ <div class="meta"><span>Posted By Admin</span><span class="r">♡ Favorite ${b.f} &nbsp; 💬 Comments ${b.cm}</span></div>
+ <div class="meta" style="background:#191c22"><span>${b.d}</span><span class="r">Category: ${b.c} &nbsp;|&nbsp; ${b.tg}</span></div>
+ <div class="bbody"><h4>${b.t}</h4><p>Fleeing from the Cylon tyranny the last Battlestar leads a rag tag fugitive fleet on a lonely quest a...</p><span class="rm" data-page="single">READ MORE...</span></div></div>`;
+document.getElementById('bcards1').innerHTML=blogData.map(bcard).join('');
+document.getElementById('blogposts').innerHTML=blogData.map(b=>`<div class="post"><div class="pimg"><img src="${b.img}" alt=""></div>
+ <div class="pmeta"><span>Posted By Admin &nbsp;|&nbsp; ${b.d}</span><span>♡ Favorite ${b.f} &nbsp; 💬 Comments ${b.cm}</span></div>
+ <div class="pmeta" style="background:#191c22"><span>Category: ${b.c}</span><span>${b.tg}</span></div>
+ <div class="pbody"><h3>${b.t}</h3><p>Come and listen to a story about a man named Jed a poor mountaineer barely kept his family fed so lets make the most of this beautiful day since we're together It is a beautiful day in this neighborhood a beautiful day for a neighbor would you be mine. Could you be mine? Its a neighborly day in this beautywood a neighborly day for a beauty. Would you be mine.</p><span class="rm" data-page="single">READ MORE...</span></div></div>`).join('');
+
+const svcCard=(s,i)=>`<div class="icard"><svg viewBox="0 0 60 60">${svcIcons[i]}</svg><h3>${s.t}</h3><p>${s.p}</p><span class="rm" data-page="service">READ MORE...</span></div>`;
+document.getElementById('svcgrid').innerHTML=svcData.slice(0,3).map(svcCard).join('');
+document.getElementById('svcgrid2').innerHTML=svcData.map(svcCard).join('');
+document.getElementById('faqList').innerHTML=faqs.map((f,i)=>`<div class="faq-item"><h4><span>${i+1}.</span> ${f.q}</h4><p>${f.a}</p></div>`).join('');
+document.getElementById('accordions').innerHTML=faqs.map((f,i)=>`<div class="acc ${i==0?'open':''}"><div class="q"><svg viewBox="0 0 60 60">${faqIcons[i]}</svg>${f.q}<span class="pm">+</span></div><div class="a"><div>${f.a}</div></div></div>`).join('');
+document.querySelectorAll('.acc .q').forEach(q=>q.onclick=()=>{
+ const a=q.parentElement,open=a.classList.contains('open');
+ document.querySelectorAll('.acc').forEach(x=>{x.classList.remove('open');x.querySelector('.a').style.maxHeight=0});
+ if(!open){a.classList.add('open');a.querySelector('.a').style.maxHeight=a.querySelector('.a').scrollHeight+'px'}});
+document.querySelectorAll('.acc.open .a').forEach(a=>a.style.maxHeight=a.scrollHeight+'px');
+
+/* FLEET */
+function renderFleet(key,rowsEl,mainEl){const f=fleet[key];
+ mainEl.innerHTML=`<img src="${f.img}" alt="">`;
+ rowsEl.innerHTML=`<div class="frow"><b>PASSENGER CAPACITY</b><span>${f.cap}</span></div>
+ <div class="frow"><b>REGULAR FARE</b><span>${f.fare}</span></div>
+ <div class="frow"><b>MAXIMUM SPEED</b><span>${f.spd}</span></div>
+ <div class="frow"><b>AVAILABILITY</b><span>${f.av}</span></div>
+ <div class="frow"><b>CONTRACT DETAILS</b><a href="#" onclick="return toast(event,'Our team will contact you for contract details.')">Contact Now</a></div>`}
+function initFleet(pid){const c=document.getElementById(pid);
+ const main=c.querySelector('.fmain'),rows=c.querySelector('.ftable > div:last-child');
+ renderFleet('lux',rows,main);
+ c.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  c.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+  renderFleet(t.dataset.fleet,rows,main)})}
+initFleet('p-home2');initFleet('p-service');
+
+/* ROUTER */
+const groups={home1:'home',home2:'home',about:'about',service:'service',blog:'blog',single:'blog',faq:'faq',faqacc:'faq',booking:'pages',error:'pages',contact:'contact'};
+function go(page,scrollSel){
+ const pre=document.getElementById('preloader');pre.classList.remove('hide');
+ setTimeout(()=>{
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p-'+page).classList.add('active');
+  document.querySelectorAll('.menu>li').forEach(li=>li.classList.toggle('active',li.dataset.group==groups[page]));
+  window.scrollTo(0,0);pre.classList.add('hide');
+  if(scrollSel)setTimeout(()=>document.querySelector(scrollSel).scrollIntoView({behavior:'smooth'}),200)
+ },450)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-page]');if(t){e.preventDefault();go(t.dataset.page,t.dataset.scroll)}});
+
+/* STICKY */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('stuck',scrollY>150));
+
+/* SLIDER */
+let cur=0;const slides=document.querySelectorAll('#hero1 .slide');
+const hd=document.getElementById('hdots');
+slides.forEach((_,i)=>{const b=document.createElement('button');b.onclick=()=>set(i);hd.appendChild(b)});
+function set(i){cur=(i+slides.length)%slides.length;
+ slides.forEach((s,k)=>s.classList.toggle('on',k==cur));
+ hd.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k==cur))}
+set(0);
+document.querySelector('.arrows .next').onclick=()=>set(cur+1);
+document.querySelector('.arrows .prev').onclick=()=>set(cur-1);
+setInterval(()=>set(cur+1),5000);
+
+/* TESTIMONIALS */
+let qi=0;setInterval(()=>{qi=(qi+1)%quotes.length;
+ const q=document.getElementById('tquote'),w=document.getElementById('twho');
+ q.style.opacity=0;w.style.opacity=0;
+ setTimeout(()=>{q.textContent=quotes[qi][0];w.textContent=quotes[qi][1];q.style.opacity=1;w.style.opacity=1},400)},6000);
+
+/* DRIVERS SCROLL */
+function dscroll(d){document.getElementById('dtrack').scrollBy({left:d*264,behavior:'smooth'})}
+
+/* COUNTERS */
+const io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting&&!x.target.dataset.done){x.target.dataset.done=1;
+ const to=+x.target.dataset.count;let n=0;const step=to/60;
+ const iv=setInterval(()=>{n+=step;if(n>=to){n=to;clearInterval(iv)}x.target.textContent=Math.floor(n)},25)}}));
+document.querySelectorAll('.num').forEach(el=>io.observe(el));
+
+/* TOAST */
+function toast(e,msg){if(e)e.preventDefault();const t=document.getElementById('toast');
+ t.textContent=msg;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),3000);return false}
+
+/* PRELOADER */
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('preloader').classList.add('hide'),600));
+</script>
+</body>
+</html>
